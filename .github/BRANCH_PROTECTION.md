@@ -10,9 +10,8 @@ This document specifies the branch protection rules that must be configured in G
 
 ### Requirements
 - ✅ **Require a pull request before merging**
+  - Approval count: **0** (single developer, self-approval OK)
   - Dismiss stale pull request approvals when new commits are pushed
-  - Require approval from code owners
-  - Minimum approval count: **1**
 
 - ✅ **Require status checks to pass before merging**
   - Require branches to be up to date before merging
@@ -20,8 +19,6 @@ This document specifies the branch protection rules that must be configured in G
     - `CI - Backend / Build & Test` (backend repo)
     - `CI - Frontend / Build & Test` (frontend repo)
     - `CI - Specs / Markdown Lint` (specs repo)
-
-- ✅ **Require signed commits**
 
 - ✅ **Include administrators**
   - Enforce all above rules for administrators
@@ -37,8 +34,8 @@ This document specifies the branch protection rules that must be configured in G
 
 ### Requirements
 - ✅ **Require a pull request before merging**
+  - Approval count: **0** (single developer, self-approval OK)
   - Dismiss stale pull request approvals when new commits are pushed
-  - Minimum approval count: **1**
 
 - ✅ **Require status checks to pass before merging**
   - Require branches to be up to date before merging
@@ -49,7 +46,7 @@ This document specifies the branch protection rules that must be configured in G
 
 ### Restrictions
 - ❌ **Allow force pushes**: Disabled for everyone
-- ❌ **Allow deletions**: Disabled for developers (admins can delete)
+- ❌ **Allow deletions**: Disabled (but you can delete after merge)
 - ❌ **Bypass pull request requirements**: Disabled for everyone
 
 ---
@@ -87,9 +84,9 @@ Each repo must have these workflows (already configured in `.github/workflows/`)
 
 ### For `waywords-specs`
 - [ ] Configure `main` branch protection
-  - [ ] Require PR review (1)
+  - [ ] Require PR (no approval needed)
   - [ ] Require CI/CD pass (Markdown Lint, validation)
-  - [ ] Require up-to-date
+  - [ ] Require up-to-date before merge
   - [ ] Dismiss stale reviews
   - [ ] Include admins
 - [ ] Configure `develop` branch protection (same as main)
@@ -98,22 +95,20 @@ Each repo must have these workflows (already configured in `.github/workflows/`)
 
 ### For `waywords-backend`
 - [ ] Configure `main` branch protection
-  - [ ] Require PR review (1)
+  - [ ] Require PR (no approval needed)
   - [ ] Require CI/CD pass (Go build + test)
-  - [ ] Require signed commits
-  - [ ] Require up-to-date
+  - [ ] Require up-to-date before merge
   - [ ] Dismiss stale reviews
   - [ ] Include admins
-- [ ] Configure `develop` branch protection
-  - [ ] Same as main (except signed commits optional)
+- [ ] Configure `develop` branch protection (same as main)
 - [ ] Prevent `main` force push
 - [ ] Prevent `main` deletion
 
 ### For `waywords-frontend`
 - [ ] Configure `main` branch protection
-  - [ ] Require PR review (1)
+  - [ ] Require PR (no approval needed)
   - [ ] Require CI/CD pass (npm build + test)
-  - [ ] Require up-to-date
+  - [ ] Require up-to-date before merge
   - [ ] Dismiss stale reviews
   - [ ] Include admins
 - [ ] Configure `develop` branch protection (same as main)
