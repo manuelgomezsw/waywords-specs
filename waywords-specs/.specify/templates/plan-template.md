@@ -1,71 +1,71 @@
-# Implementation Plan: [FEATURE]
+# Plan de Implementación: [FUNCIONALIDAD]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Rama**: `[###-nombre-funcionalidad]` | **Fecha**: [FECHA] | **Especificación**: [enlace]
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Entrada**: Especificación de funcionalidad desde `/specs/[###-nombre-funcionalidad]/spec.md`
 
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+**Nota**: Esta plantilla se rellena con el comando `/speckit-plan`; su definición describe el flujo de ejecución.
 
-## Summary
+## Resumen
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Extracto de la especificación de funcionalidad: requisito primario + enfoque técnico de la investigación]
 
-## Technical Context
+## Contexto Técnico
 
 <!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  ACCIÓN REQUERIDA: Reemplaza el contenido de esta sección con los detalles técnicos
+  del proyecto. La estructura aquí se presenta en capacidad consultiva para guiar
+  el proceso de iteración.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Lenguaje/Versión**: [ej., Python 3.11, Swift 5.9, Rust 1.75 o NECESITA CLARIFICACIÓN]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Dependencias Principales**: [ej., FastAPI, UIKit, LLVM o NECESITA CLARIFICACIÓN]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Almacenamiento**: [si es aplicable, ej., PostgreSQL, CoreData, archivos o N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Pruebas**: [ej., pytest, XCTest, cargo test o NECESITA CLARIFICACIÓN]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Plataforma Destino**: [ej., servidor Linux, iOS 15+, WASM o NECESITA CLARIFICACIÓN]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Tipo de Proyecto**: [ej., library/cli/web-service/mobile-app/compiler/desktop-app o NECESITA CLARIFICACIÓN]
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Objetivos de Rendimiento**: [específicos del dominio, ej., 1000 req/s, 10k líneas/seg, 60 fps o NECESITA CLARIFICACIÓN]
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+**Restricciones**: [específicas del dominio, ej., <200ms p95, <100MB memoria, capacidad sin conexión o NECESITA CLARIFICACIÓN]
 
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Escala/Alcance**: [específicas del dominio, ej., 10k usuarios, 1M LOC, 50 pantallas o NECESITA CLARIFICACIÓN]
 
-## Constitution Check
+## Verificación de la Constitución
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*PUERTA: Debe aprobarse antes de la investigación de Fase 0. Re-verificar después del diseño de Fase 1.*
 
-[Gates determined based on constitution file]
+[Puertas determinadas basadas en archivo de constitución]
 
-## Project Structure
+## Estructura del Proyecto
 
-### Documentation (this feature)
+### Documentación (esta funcionalidad)
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+specs/[###-funcionalidad]/
+├── plan.md              # Este archivo (salida del comando /speckit-plan)
+├── research.md          # Salida de Fase 0 (comando /speckit-plan)
+├── data-model.md        # Salida de Fase 1 (comando /speckit-plan)
+├── quickstart.md        # Salida de Fase 1 (comando /speckit-plan)
+├── contracts/           # Salida de Fase 1 (comando /speckit-plan)
+└── tasks.md             # Salida de Fase 2 (comando /speckit-tasks - NO creado por /speckit-plan)
 ```
 
-### Source Code (repository root)
+### Código Fuente (raíz del repositorio)
 <!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  ACCIÓN REQUERIDA: Reemplaza el árbol placeholder a continuación con el diseño concreto
+  para esta funcionalidad. Elimina opciones no utilizadas y expande la estructura elegida con
+  caminos reales (ej., apps/admin, packages/algo). El plan entregado debe
+  no incluir etiquetas de Opción.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [ELIMINAR SI NO SE USA] Opción 1: Proyecto único (PREDETERMINADO)
 src/
 ├── models/
 ├── services/
@@ -77,7 +77,7 @@ tests/
 ├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [ELIMINAR SI NO SE USA] Opción 2: Aplicación web (cuando se detectan "frontend" + "backend")
 backend/
 ├── src/
 │   ├── models/
@@ -92,22 +92,22 @@ frontend/
 │   └── services/
 └── tests/
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+# [ELIMINAR SI NO SE USA] Opción 3: Mobile + API (cuando se detectan "iOS/Android")
 api/
-└── [same as backend above]
+└── [mismo que backend arriba]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+ios/ o android/
+└── [estructura específica de plataforma: módulos de características, flujos de UI, pruebas de plataforma]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Decisión de Estructura**: [Documenta la estructura seleccionada y referencia los
+directorios reales capturados arriba]
 
-## Complexity Tracking
+## Seguimiento de Complejidad
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
+> **Rellena SOLO si la Verificación de Constitución tiene violaciones que deben justificarse**
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
+| Violación | Por Qué Se Necesita | Alternativa Más Simple Rechazada Porque |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [ej., 4to proyecto] | [necesidad actual] | [por qué 3 proyectos insuficientes] |
+| [ej., patrón Repository] | [problema específico] | [por qué acceso directo a BD insuficiente] |
